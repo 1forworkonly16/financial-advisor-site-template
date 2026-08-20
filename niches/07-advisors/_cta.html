@@ -1,0 +1,31 @@
+<section class="section container" style="padding-top:0">
+  <div class="cta-card">
+    <div class="cta-card__body">
+      <h2>{{copy.ctaHeading}}</h2>
+      <p>{{copy.ctaBody}}</p>
+      <div class="contact-list">
+        {{#if business.phone}}
+        <a class="link-underline" href="tel:{{derived.tel}}">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.2 2.5 6.6 5 5.3 6.6a8 8 0 0 0 4.1 4.1L11 9.4l2.5 1.4v2.6c0 .6-.5 1-1.1 1A11.4 11.4 0 0 1 1.6 3.6c0-.6.4-1.1 1-1.1h2.6Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+          {{business.phone}}
+        </a>
+        {{/if}}
+        {{#if business.email}}
+        <a class="link-underline" href="mailto:{{business.email}}">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" stroke="currentColor" stroke-width="1.2"/><path d="m1.5 4.5 6.5 4.5 6.5-4.5" stroke="currentColor" stroke-width="1.2"/></svg>
+          {{business.email}}
+        </a>
+        {{/if}}
+        {{#if business.address_line}}
+        <span>
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 14.5s5-4.4 5-8a5 5 0 0 0-10 0c0 3.6 5 8 5 8Z" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="6.4" r="1.8" stroke="currentColor" stroke-width="1.2"/></svg>
+          {{business.address_line}}
+        </span>
+        {{/if}}
+      </div>
+    </div>
+    <figure class="cta-card__media">
+      <img src="{{img.cta}}" alt="{{copy.ctaImageAlt}}" width="1200" height="900" loading="lazy">
+    </figure>
+  </div>
+</section>

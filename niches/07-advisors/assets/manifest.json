@@ -1,0 +1,9 @@
+{
+  "_comment": "Five slots per rotation, not six: this niche is type-led and has no hero photograph, so a sixth image would ship unused in every prospect folder. r0 reads contemporary-professional, r1 reads quiet-period. p3 is the office/street shot on the contact page; cta is the closing landscape.",
+  "rotations": [
+    { "about": "img/r0-about.webp", "p1": "img/r0-p1.webp",
+      "p2": "img/r0-p2.webp", "p3": "img/r0-p3.webp", "cta": "img/r0-cta.webp" },
+    { "about": "img/r1-about.webp", "p1": "img/r1-p1.webp",
+      "p2": "img/r1-p2.webp", "p3": "img/r1-p3.webp", "cta": "img/r1-cta.webp" }
+  ]
+}

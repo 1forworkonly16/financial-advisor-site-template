@@ -1,0 +1,149 @@
+{
+  "_comment": "Every word the template renders lives here. Business data overrides matching keys; anything absent falls back to these. Translating the niche = copying this file and swapping values. Voice: unhurried and plain. Explains process, never outcomes. Nothing in this file states a return, a performance figure, an amount under management, a regulatory permission, a qualification or a length of trading — those are the claims this niche must never make, and unlike the generic ones verify.mjs will not catch all of them.",
+  "theme": {
+    "accent": "#b08d5f"
+  },
+  "business": {
+    "tagline": "Advice you can follow, about money you have worked for",
+    "services": null,
+    "hours": [
+      {
+        "day": "Monday – Thursday",
+        "time": "09:00 – 17:30"
+      },
+      {
+        "day": "Friday",
+        "time": "09:00 – 16:00"
+      },
+      {
+        "day": "Evenings",
+        "time": "By arrangement"
+      },
+      {
+        "day": "Saturday – Sunday",
+        "time": "Closed"
+      }
+    ]
+  },
+  "copy": {
+    "navServices": "What we advise on",
+    "navAbout": "About us",
+    "navContact": "Contact",
+    "navCta": "Arrange a meeting",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "heroKicker": "Independent financial advice",
+    "heroSubDefault": "We sit down, work out what you actually need your money to do, and explain the options in language you can repeat to someone else afterwards.",
+    "heroPrimary": "Arrange a first meeting",
+    "heroSecondary": "What we advise on",
+    "metaResponse": "First meetings last about an hour",
+    "metaWritten": "Everything we recommend, you get in writing",
+    "bandStatement": "The point of advice is that you understand it.",
+    "bandSub": "Plenty of people leave a financial meeting with a folder and no idea what was decided. We would rather spend the extra half hour and have you leave able to explain it yourself — because the decisions are yours, and you cannot make them from a summary you did not follow.",
+    "adviceLink": "More about each of these",
+    "howHeading": "How we work",
+    "how1Title": "We start with the questions, not the products",
+    "how1Body": "The first meeting is about what you want to happen and when. Nothing is recommended until we understand that, and there is nothing to sign at the end of it.",
+    "how2Title": "You get it in writing before you decide",
+    "how2Body": "Every recommendation comes as a written report setting out what we suggest, why, what it costs and what the alternatives were. You take it away and read it in your own time.",
+    "how3Title": "The same adviser, afterwards",
+    "how3Body": "You deal with the person who did the work, not a service desk. Plans get reviewed as your circumstances change, which is usually more often than people expect.",
+    "aboutHeading": "Independent, and small enough to stay that way.",
+    "aboutBody1": "There is no sales target behind this page, no in-house product to steer you toward, and no incentive to recommend movement when sitting still is the better answer.",
+    "aboutBody2": "Most of our work is unglamorous: making sure the pensions you already have are doing what you think they are doing, and that the plan still fits after a job change, a house move or a death in the family.",
+    "aboutImageAlt": "An office interior",
+    "contactImageAlt": "Open countryside",
+    "aboutLink": "More about the practice",
+    "areasLabel": "Where our clients are",
+    "faqHeading": "What people ask before the first meeting",
+    "faqQ1": "What actually happens at a first meeting?",
+    "faqA1": "We ask questions and you do most of the talking — what you have, what you want to happen, and what you are worried about. We explain how we work and what it would cost. Nothing is recommended and nothing is signed.",
+    "faqQ2": "How will I know what your advice costs?",
+    "faqA2": "We set out our charges in writing, in cash terms, before you decide whether to go ahead. You will know what the advice costs before you commit to it, and we will tell you if we think it is not worth paying for.",
+    "faqQ3": "What does \"independent\" mean here?",
+    "faqA3": "That our recommendations are not restricted to one provider's range and that we have no product of our own to sell you. We will explain exactly what we considered and why we ruled things out.",
+    "faqQ4": "What happens to the pensions I already have?",
+    "faqA4": "Usually they stay where they are. We start by finding out what you actually hold and what it does, because a plan you already own is often better than the one you would be sold to replace it.",
+    "faqQ5": "How often would we meet after that?",
+    "faqA5": "As often as your circumstances need, and we will suggest a rhythm rather than leave it to you to remember. A change of job, a house, a business or a bereavement is always worth a conversation.",
+    "reviewsTag": "Reserved for your reviews",
+    "reviewsNote": "We have deliberately left this empty rather than filling it with invented quotes. On the live site it shows your genuine client reviews.",
+    "ctaHeading": "Arrange a first meeting",
+    "ctaBody": "Tell us roughly what is on your mind and we will suggest a time. The first conversation is a conversation — you will not be asked to bring paperwork or make a decision.",
+    "ctaImageAlt": "A period building",
+    "formName": "Your name",
+    "formEmail": "Email",
+    "formPhone": "Phone",
+    "formMessage": "What would you like to talk about?",
+    "formSubmit": "Send enquiry",
+    "formNote": "We reply to every enquiry within one working day.",
+    "labelAddress": "Office",
+    "labelAreas": "Where our clients are",
+    "labelPhone": "Telephone",
+    "labelEmail": "Email",
+    "labelHours": "Office hours",
+    "footerPages": "Pages",
+    "footerServices": "What we advise on",
+    "footerContact": "Contact",
+    "footerRights": "All rights reserved.",
+    "footerSample": "Design sample — placeholder photography",
+    "footerSampleHours": "Design sample — placeholder photography and office hours",
+    "pageServicesTitle": "What we advise on",
+    "pageServicesIntro": "The areas we work in, and what asking us about each one actually involves.",
+    "pageAboutTitle": "About us",
+    "pageAboutIntro": "How the practice is set up, and why that shapes the advice you get from it.",
+    "pageContactTitle": "Contact",
+    "pageContactIntro": "Tell us what is on your mind and we will come back to you within one working day.",
+    "aboutPageBody1": "The work here is advising individuals and families on what to do with money they have already earned — pensions, investments, protection, and what happens to it all afterwards.",
+    "aboutPageBody2": "An adviser looking after too many people cannot remember the details that matter, and the details are usually where the useful advice turns out to be. That is the reason for the pace here.",
+    "aboutPageBody3": "We would rather tell you that you do not need us than take on work that will not repay what it costs you. That happens often enough that it is worth saying out loud.",
+    "aboutPillarsHeading": "What that means in practice",
+    "pillar1Title": "Nothing recommended in a first meeting",
+    "pillar1Body": "The first conversation is for understanding the position. Recommendations come afterwards, in writing, once there is something worth recommending.",
+    "pillar2Title": "Costs in cash terms",
+    "pillar2Body": "Charges set out as amounts, not just percentages, so you can see what the advice costs you rather than working it out yourself.",
+    "pillar3Title": "Plain English, and we mean it",
+    "pillar3Body": "If a recommendation cannot be explained without jargon, it has not been explained. We will keep going until you could repeat it to someone else.",
+    "servicesPageOutro": "If what you need is not listed, ask anyway. Part of the job is telling you when a question is not really a financial-advice question."
+  },
+  "serviceBlurbFallback": "Tell us what you are trying to work out and we will explain what looking at it properly would involve, what it would cost, and whether it is worth doing.",
+  "serviceBlurbs": {
+    "Retirement planning": "Working out what you will have, when you can stop, and what has to change if the answer is not the one you wanted. Revisited as the date gets closer and the numbers get firmer.",
+    "Retirement income": "Turning what you have accumulated into something you can live on, and setting out plainly what each approach does and does not guarantee.",
+    "Pensions": "Finding out what you already hold, what it charges and what it is invested in. Often the useful answer is to leave it alone, and we will say so.",
+    "Pension consolidation": "Looking at whether bringing older plans together actually helps you, including the cases where it does not because of a benefit you would lose.",
+    "Investments": "Building a portfolio around what the money is for and when you need it, then explaining the risks in terms of what could actually happen to it.",
+    "ISAs and investments": "Using the allowances available to you sensibly, and keeping the whole picture in view rather than treating each account separately.",
+    "Estate and inheritance planning": "What happens to what you own, and how much of it reaches the people you intend. Coordinated with your solicitor rather than in isolation from them.",
+    "Inheritance tax planning": "Setting out the options for reducing what falls due, what each one costs you in flexibility, and which ones are not worth the complication.",
+    "Protection and insurance": "Cover for illness, injury and death, sized against what would actually be needed rather than against a round number.",
+    "Life insurance": "Cover written and arranged so it pays the right people at the right time, including getting the trust arrangements right.",
+    "Tax planning": "Making use of the allowances and structures you are entitled to, in the right order, and without building something you will regret later.",
+    "Mortgage advice": "What you can sensibly borrow and on what terms, including whether borrowing at all is the right move at this point.",
+    "Later life advice": "Care costs, equity release and gifting, discussed with the family in the room where that is what you want.",
+    "Business owners": "Extracting money from a business sensibly, alongside pensions, protection and eventual sale or succession.",
+    "Divorce and separation": "Understanding what pension and investment assets are actually worth in a settlement, working alongside your solicitor.",
+    "Trusts": "Whether a trust does anything useful for your situation, what running one involves, and what it does to control and access.",
+    "Financial reviews": "A periodic look at whether the plan still fits, with a written summary of what changed and what we suggest doing about it."
+  },
+  "defaultServices": [
+    {
+      "name": "Retirement planning"
+    },
+    {
+      "name": "Pensions"
+    },
+    {
+      "name": "Investments"
+    },
+    {
+      "name": "Estate and inheritance planning"
+    },
+    {
+      "name": "Protection and insurance"
+    },
+    {
+      "name": "Tax planning"
+    }
+  ]
+}

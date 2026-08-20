@@ -1,0 +1,45 @@
+<html lang="{{meta.lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{copy.pageServicesTitle}} — {{business.name}}</title>
+<meta name="description" content="{{copy.pageServicesIntro}}">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../_assets/favicon.svg" type="image/svg+xml">
+<style>{{!styles}}</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+{{> nav}}
+
+<main id="main">
+
+<section class="page-head container">
+  <p class="label">{{business.name}}</p>
+  <h1 style="margin-top: var(--sp-4); max-width: 16ch">{{copy.pageServicesTitle}}</h1>
+  <p>{{copy.pageServicesIntro}}</p>
+</section>
+
+<section class="container" style="padding-bottom: var(--section-y)">
+  <div class="rows">
+    {{#each business.services}}
+    <div>
+      <h3>{{name}}</h3>
+      <p>{{blurb}}</p>
+    </div>
+    {{/each}}
+  </div>
+
+  <p class="areas" style="max-width: 64ch">{{copy.servicesPageOutro}}</p>
+
+  <figure class="shot">
+    <img src="{{img.p1}}" alt="{{copy.aboutImageAlt}}" width="1600" height="900" loading="lazy">
+  </figure>
+</section>
+
+{{> cta}}
+</main>
+
+{{> footer}}
+</body>
+</html>

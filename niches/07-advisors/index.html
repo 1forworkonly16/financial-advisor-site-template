@@ -1,0 +1,176 @@
+<html lang="{{meta.lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{business.name}}{{#if derived.location}} — {{derived.location}}{{/if}}</title>
+<meta name="description" content="{{business.name}}{{#if derived.location}}, {{derived.location}}{{/if}}. {{copy.heroSubDefault}}">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../_assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="{{business.name}}">
+<meta property="og:description" content="{{business.tagline}}">
+<meta property="og:type" content="website">
+<style>{{!styles}}</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+{{> nav}}
+
+<main id="main">
+
+<!-- ----------------------------------------------------------------- hero -->
+<!-- Type only, and deliberately so. There is no honest photograph of
+     financial advice, so rather than reach for a handshake or a laptop
+     showing a chart, the page opens on the sentence. The one eyebrow on the
+     page is here. -->
+<section class="hero" id="top">
+  <div class="container">
+    <p class="label reveal" style="--i:0">{{copy.heroKicker}}{{#if derived.location}} · {{derived.location}}{{/if}}</p>
+    <h1 class="hero__head reveal" style="--i:1">{{business.tagline}}</h1>
+    <p class="hero__sub reveal" style="--i:2">{{copy.heroSubDefault}}</p>
+    <div class="hero__actions reveal" style="--i:3">
+      <a class="btn" href="contact.html">
+        {{copy.heroPrimary}}
+        <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true"><path d="M9 1l4 4-4 4M13 5H0" stroke="currentColor" stroke-width="1.3"/></svg>
+      </a>
+      <a class="link-arrow" href="#advice">
+        {{copy.heroSecondary}}
+        <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true"><path d="M9 1l4 4-4 4M13 5H0" stroke="currentColor" stroke-width="1.3"/></svg>
+      </a>
+    </div>
+    <!-- The facts slot, folded into one line rather than a ruled strip of
+         three columns under the largest type on the page. -->
+    <p class="hero__meta reveal" style="--i:4">
+      {{#if business.address_line}}<span>{{business.address_line}}</span>{{/if}}
+      {{#unless business.address_line}}{{#if derived.location}}<span>{{derived.location}}</span>{{/if}}{{/unless}}
+      <span>{{copy.metaResponse}}</span>
+      <span>{{copy.metaWritten}}</span>
+    </p>
+  </div>
+</section>
+
+<!-- ----------------------------------------------------------------- band -->
+<!-- The dominant moment, and it is typographic. One statement carried at full
+     size on a full-bleed slate ground, with the advice areas as a ruled list
+     beneath it. This is the move that carried 04 law through review, and it
+     suits a niche with nothing truthful to photograph. -->
+<section class="band" id="advice">
+  <div class="container">
+    <h2 class="band__statement">{{copy.bandStatement}}</h2>
+    <p class="band__sub">{{copy.bandSub}}</p>
+
+    <div class="advice">
+      {{#each business.services}}
+      <article class="advice__item">
+        <h3>{{name}}</h3>
+        <p>{{blurb}}</p>
+      </article>
+      {{/each}}
+    </div>
+
+    <a class="link-arrow advice__more" href="services.html">
+      {{copy.adviceLink}}
+      <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true"><path d="M9 1l4 4-4 4M13 5H0" stroke="currentColor" stroke-width="1.3"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ------------------------------------------------------------ how we work -->
+<!-- Heading hanging left, three ruled rows stacked on the right. Not a
+     three-across grid, and not numbered: there is no real sequence to these,
+     and numbers would imply one that does not exist. -->
+<section class="section container" id="how">
+  <div class="lede">
+    <h2>{{copy.howHeading}}</h2>
+    <div class="rows">
+      <div>
+        <h3>{{copy.how1Title}}</h3>
+        <p>{{copy.how1Body}}</p>
+      </div>
+      <div>
+        <h3>{{copy.how2Title}}</h3>
+        <p>{{copy.how2Body}}</p>
+      </div>
+      <div>
+        <h3>{{copy.how3Title}}</h3>
+        <p>{{copy.how3Body}}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ---------------------------------------------------------------- about -->
+<!-- Deliberately a different shape from the section above: heading and prose
+     in one column, then the homepage's single photograph. -->
+<section class="section container" id="about" style="padding-top:0">
+  <div class="sec-head sec-head--narrow">
+    <h2>{{copy.aboutHeading}}</h2>
+  </div>
+  <div class="stack" style="max-width: 54ch">
+    <p>{{copy.aboutBody1}}</p>
+    <p>{{copy.aboutBody2}}</p>
+  </div>
+  <a class="link-arrow mt-6" href="about.html">
+    {{copy.aboutLink}}
+    <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true"><path d="M9 1l4 4-4 4M13 5H0" stroke="currentColor" stroke-width="1.3"/></svg>
+  </a>
+
+  <figure class="shot">
+    <img src="{{img.about}}" alt="{{copy.aboutImageAlt}}" width="1600" height="900" loading="lazy">
+  </figure>
+
+  {{#if business.service_area}}
+  <p class="areas">
+    <strong>{{copy.areasLabel}}:</strong>
+    {{#each business.service_area}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
+  </p>
+  {{/if}}
+</section>
+
+<!-- ------------------------------------------------------------------ faq -->
+<section class="section container" id="faq" style="padding-top:0">
+  <div class="sec-head sec-head--narrow">
+    <h2>{{copy.faqHeading}}</h2>
+  </div>
+  <div class="faq">
+    <details open>
+      <summary>{{copy.faqQ1}}</summary>
+      <p>{{copy.faqA1}}</p>
+    </details>
+    <details>
+      <summary>{{copy.faqQ2}}</summary>
+      <p>{{copy.faqA2}}</p>
+    </details>
+    <details>
+      <summary>{{copy.faqQ3}}</summary>
+      <p>{{copy.faqA3}}</p>
+    </details>
+    <details>
+      <summary>{{copy.faqQ4}}</summary>
+      <p>{{copy.faqA4}}</p>
+    </details>
+    <details>
+      <summary>{{copy.faqQ5}}</summary>
+      <p>{{copy.faqA5}}</p>
+    </details>
+  </div>
+</section>
+
+<!-- -------------------------------------------------------------- reviews -->
+<!-- Intentionally empty and visibly labelled. See NOTES.md: inventing client
+     quotes for a firm we are pitching is dishonest, and in this niche it also
+     breaches financial-promotion rules. -->
+<div class="container">
+  <p class="reviews-strip">
+    <span class="reviews-strip__tag">{{copy.reviewsTag}}</span>
+    <span>{{copy.reviewsNote}}</span>
+  </p>
+</div>
+
+{{> cta}}
+
+</main>
+
+{{> footer}}
+</body>
+</html>

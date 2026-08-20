@@ -1,0 +1,26 @@
+{
+  "_comment": "Fictional practice used to preview the template. Not a real business.",
+  "business": {
+    "name": "Thorne Aldridge",
+    "tagline": "Advice you can follow, about money you have worked for",
+    "city": "Shrewsbury",
+    "region": "Shropshire",
+    "country": "United Kingdom",
+    "address_line": "2 St John's Hill, Shrewsbury SY1 1JJ",
+    "phone": "+44 1743 210 480",
+    "email": "enquiries@thornealdridge.example",
+    "website": null,
+    "logo": null,
+    "services": [
+      { "name": "Retirement planning", "blurb": null },
+      { "name": "Pensions", "blurb": null },
+      { "name": "Investments", "blurb": null },
+      { "name": "Estate and inheritance planning", "blurb": null },
+      { "name": "Protection and insurance", "blurb": null },
+      { "name": "Tax planning", "blurb": null }
+    ],
+    "service_area": ["Shrewsbury", "Telford", "Ludlow", "Oswestry"]
+  },
+  "theme": { "accent": null, "rotation": null },
+  "meta": { "lang": "en", "slug": null }
+}

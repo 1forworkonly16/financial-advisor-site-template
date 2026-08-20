@@ -1,0 +1,78 @@
+<html lang="{{meta.lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{copy.pageAboutTitle}} — {{business.name}}</title>
+<meta name="description" content="{{copy.pageAboutIntro}}">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../_assets/favicon.svg" type="image/svg+xml">
+<style>{{!styles}}</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+{{> nav}}
+
+<main id="main">
+
+<section class="page-head container">
+  <p class="label">{{business.name}}</p>
+  <h1 style="margin-top: var(--sp-4); max-width: 14ch">{{copy.pageAboutTitle}}</h1>
+  <p>{{copy.pageAboutIntro}}</p>
+</section>
+
+<section class="container" style="padding-bottom: var(--section-y)">
+  <div class="lede">
+    <h2>{{copy.aboutHeading}}</h2>
+    <div class="stack">
+      <p>{{copy.aboutPageBody1}}</p>
+      <p>{{copy.aboutPageBody2}}</p>
+      <p>{{copy.aboutPageBody3}}</p>
+    </div>
+  </div>
+
+  <figure class="shot">
+    <img src="{{img.p2}}" alt="{{copy.aboutImageAlt}}" width="1600" height="900" loading="lazy">
+  </figure>
+
+  {{#if business.service_area}}
+  <p class="areas">
+    <strong>{{copy.areasLabel}}:</strong>
+    {{#each business.service_area}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
+  </p>
+  {{/if}}
+</section>
+
+<section class="container" style="padding-bottom: var(--section-y)">
+  <div class="sec-head sec-head--narrow">
+    <h2>{{copy.aboutPillarsHeading}}</h2>
+  </div>
+  <div class="rule-cols rule-cols--3">
+    <div>
+      <h4>{{copy.pillar1Title}}</h4>
+      <p>{{copy.pillar1Body}}</p>
+    </div>
+    <div>
+      <h4>{{copy.pillar2Title}}</h4>
+      <p>{{copy.pillar2Body}}</p>
+    </div>
+    <div>
+      <h4>{{copy.pillar3Title}}</h4>
+      <p>{{copy.pillar3Body}}</p>
+    </div>
+  </div>
+</section>
+
+<!-- Same deliberately empty, labelled slot as the homepage. -->
+<div class="container">
+  <p class="reviews-strip">
+    <span class="reviews-strip__tag">{{copy.reviewsTag}}</span>
+    <span>{{copy.reviewsNote}}</span>
+  </p>
+</div>
+
+{{> cta}}
+</main>
+
+{{> footer}}
+</body>
+</html>

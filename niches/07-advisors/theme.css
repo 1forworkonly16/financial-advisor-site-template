@@ -1,0 +1,587 @@
+/* ============================================================================
+   07 — Financial advisors
+   Donor: architecture/ (HousePlan), cool recolour. Register: unhurried,
+   plain-spoken, institutional. The opposite of a bank's marketing site.
+
+   Shares the donor with 02 builders and is deliberately the inverse of it:
+   02 is photo-led because a builder's pitch IS photographs of finished
+   houses. There is no honest photograph of financial advice, so this page is
+   type-led — one photograph on the homepage, and the dominant moment is a
+   typographic band rather than a photographic one.
+
+   Taken from the donor: the warm-neutral ground, the dark full-bleed band,
+   the serif/sans pairing and the FAQ accordion. Rejected: the pill button
+   (precision reads better than friendliness for this niche), the tinted icon
+   tiles, the star carousel, and every large radius.
+   ========================================================================= */
+
+:root {
+  --c-paper:  #f7f6f3;   /* ivory — cooler and lighter than 02's cream */
+  --c-ink:    #23282e;   /* slate, 13.7:1 on paper */
+
+  /* Same two-token discipline as 02, but the correction runs the OTHER way.
+     02's donor gold was too light for cream and had to be darkened; this
+     bronze is too dark for the slate band and has to be lightened.
+       --c-accent      #b08d5f on slate = 4.8:1   (dark-band text and marks)
+       --c-accent-ink  #7a5f3e on ivory = 5.5:1   (everything on the light ground)
+     The mid bronze #8c6f4a sits at 4.3:1 on ivory and 3.2:1 on slate, i.e. it
+     fails for normal text on BOTH grounds. verify.mjs would not catch it. */
+  --c-accent:     #b08d5f;
+  --c-accent-ink: #7a5f3e;
+
+  --c-body:     color-mix(in srgb, var(--c-ink) 82%, var(--c-paper));  /* 7.9:1 */
+  --c-muted:    color-mix(in srgb, var(--c-ink) 66%, var(--c-paper));  /* 4.8:1 */
+  --c-hairline: color-mix(in srgb, var(--c-ink) 16%, transparent);
+
+  /* Inverted set, for the slate band, the CTA card and the footer. */
+  --c-on-ink:          var(--c-paper);
+  --c-on-ink-muted:    color-mix(in srgb, var(--c-paper) 74%, var(--c-ink));  /* 8.1:1 */
+  --c-on-ink-hairline: color-mix(in srgb, var(--c-paper) 22%, transparent);
+
+  --ff-display: 'IBM Plex Serif', 'Iowan Old Style', Georgia, serif;
+  --ff-body:    'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+
+  /* Calibrated against the donor at its 1214px capture width, normalised to
+     1440 (x1.186). Plex Serif is narrower and more austere than the donor's
+     Bitter, so it carries a larger size at the same optical weight. Body sits
+     tighter than 02's — this register reads as precise rather than plain. */
+  --fs-hero:  clamp(2.55rem, 5.6vw, 4.75rem);
+  --fs-h2:    clamp(1.95rem, 4.0vw, 3.6rem);
+  --fs-h3:    clamp(1.35rem, 1.95vw, 1.8rem);
+  --fs-h4:    clamp(1.1rem, 1.45vw, 1.4rem);
+  --fs-body:  clamp(1.0625rem, 0.48vw + 0.95rem, 1.26rem);
+  --fs-small: 0.975rem;
+  --fs-label: 0.84rem;
+
+  /* No pill anywhere. 02 keeps the donor's pill because that donor's geometry
+     rests on it; here a squared edge is simply better for the niche. */
+  --r: 2px;
+
+  --section-y: clamp(3.75rem, 6.6vw, 8rem);
+}
+
+body {
+  background: var(--c-paper);
+  color: var(--c-body);
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: 1.62;
+  font-weight: 400;
+  position: relative;
+}
+
+/* A much lighter grain than 02's. Ivory this pale shows texture readily and
+   the register does not want visible paper. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.3;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+}
+body > * { position: relative; z-index: 2; }
+
+/* ---------------------------------------------------------------- type -- */
+
+h1, h2, h3, h4, .display {
+  font-family: var(--ff-display);
+  font-weight: 500;
+  color: var(--c-ink);
+  line-height: 1.16;
+  letter-spacing: -0.008em;
+  text-wrap: balance;
+}
+h1 { font-size: var(--fs-hero); line-height: 1.06; letter-spacing: -0.022em; font-weight: 400; }
+h2 { font-size: var(--fs-h2);   line-height: 1.1;  letter-spacing: -0.016em; font-weight: 400; }
+h3 { font-size: var(--fs-h3); }
+h4 { font-size: var(--fs-h4); }
+
+p { max-width: var(--measure); text-wrap: pretty; }
+strong { font-weight: 600; color: var(--c-ink); }
+
+/* One eyebrow per page, in the hero if anywhere. */
+.label {
+  font-size: var(--fs-label);
+  color: var(--c-muted);
+  font-weight: 400;
+  letter-spacing: 0.012em;
+}
+
+/* --------------------------------------------------------------- links -- */
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  color: var(--c-accent-ink);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  width: fit-content;
+}
+.link-arrow svg { transition: transform var(--dur) var(--ease); }
+.link-arrow:hover svg, .link-arrow:focus-visible svg { transform: translateX(0.3em); }
+.band .link-arrow, .cta-card .link-arrow, .footer .link-arrow { color: var(--c-accent); }
+
+.link-underline {
+  background-image: linear-gradient(var(--c-accent-ink), var(--c-accent-ink));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition: background-size var(--dur) var(--ease);
+}
+.link-underline:hover, .link-underline:focus-visible { background-size: 100% 1px; }
+.band .link-underline, .footer .link-underline, .cta-card .link-underline {
+  background-image: linear-gradient(var(--c-accent), var(--c-accent));
+}
+
+/* -------------------------------------------------------------- buttons -- */
+
+/* Squared, quiet, no shadow. The donor's soft-shadowed pill belongs to 02. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65em;
+  padding: 0.95em 1.5em;
+  border-radius: var(--r);
+  background: var(--c-ink);
+  color: var(--c-paper);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  transition: background-color var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.btn:hover { background: color-mix(in srgb, var(--c-ink) 84%, var(--c-accent-ink)); }
+.btn:active { transform: translateY(1px); }
+.btn svg { transition: transform var(--dur) var(--ease); }
+.btn:hover svg { transform: translateX(0.25em); }
+
+.btn--ghost {
+  background: transparent;
+  color: var(--c-ink);
+  box-shadow: inset 0 0 0 1px var(--c-hairline);
+}
+.btn--ghost:hover { background: transparent; box-shadow: inset 0 0 0 1px var(--c-ink); }
+
+.band .btn, .cta-card .btn { background: var(--c-paper); color: var(--c-ink); }
+.band .btn:hover, .cta-card .btn:hover { background: color-mix(in srgb, var(--c-paper) 84%, var(--c-accent)); }
+
+/* ----------------------------------------------------------------- nav -- */
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--c-paper) 91%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--dur) var(--ease);
+}
+.nav[data-scrolled='true'] { border-bottom-color: var(--c-hairline); }
+.nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-5);
+  padding-block: var(--sp-4);
+}
+.nav__links { display: flex; align-items: center; gap: var(--sp-5); }
+.nav__links a { font-size: var(--fs-small); color: var(--c-body); white-space: nowrap; }
+.nav__links a:hover { color: var(--c-ink); }
+.nav__links .btn { padding: 0.72em 1.2em; font-size: 0.9375rem; color: var(--c-paper); }
+.nav__toggle, .nav__close { display: none; }
+
+/* Wordmark: initials in a slate square, name in Plex Serif. A hairline rule
+   under the mark rather than 02's solid gold band — the same idea, drawn
+   at the weight this register wants. */
+.wordmark { display: inline-flex; align-items: center; gap: 0.7rem; }
+.wordmark__mark {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  flex: none;
+  border-radius: var(--r);
+  background: var(--c-ink);
+  color: var(--c-paper);
+  font-family: var(--ff-display);
+  font-weight: 500;
+  font-size: 0.88rem;
+  line-height: 1;
+  position: relative;
+  overflow: hidden;
+}
+.wordmark__mark::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--c-accent);
+}
+.wordmark__name {
+  font-family: var(--ff-display);
+  font-weight: 500;
+  font-size: 1.16rem;
+  color: var(--c-ink);
+  line-height: 1.14;
+  letter-spacing: -0.008em;
+}
+.wordmark__img { max-height: 2.4rem; width: auto; }
+
+/* ---------------------------------------------------------------- hero -- */
+
+/* Type only. No photograph, and therefore no crop to get wrong and no scrim
+   to defend. The whole page carries one photograph, in the about section. */
+.hero { padding-block: clamp(3.5rem, 8vw, 8rem) var(--section-y); }
+.hero__head { max-width: 19ch; }
+.hero__sub {
+  margin-top: var(--sp-5);
+  max-width: 52ch;
+  font-size: 1.06em;
+}
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-4) var(--sp-6);
+  margin-top: var(--sp-7);
+}
+
+/* The facts slot, folded into one line. */
+.hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-6);
+  margin-top: var(--sp-8);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--c-hairline);
+  font-size: var(--fs-label);
+  color: var(--c-muted);
+  max-width: none;
+}
+
+/* --------------------------------------------------------- section head -- */
+
+.sec-head { margin-bottom: var(--sp-7); }
+.sec-head p { margin-top: var(--sp-4); max-width: 48ch; color: var(--c-muted); }
+.sec-head--narrow { max-width: 32rem; }
+
+.page-head { padding-block: var(--sp-9) var(--sp-7); }
+.page-head p { margin-top: var(--sp-4); font-size: 1.06em; color: var(--c-muted); }
+
+/* ---------------------------------------------------------------- band -- */
+/* The dominant moment, and it is typographic rather than photographic: one
+   large statement, then the advice areas as a ruled list in inverted type.
+   This is the move that carried 04 law through review. */
+
+.band {
+  background: var(--c-ink);
+  color: var(--c-on-ink-muted);
+  padding-block: var(--section-y);
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--c-ink) 90%, var(--c-accent-ink)) 0%,
+    var(--c-ink) 46%
+  );
+}
+.band h2, .band h3, .band h4 { color: var(--c-on-ink); }
+.band .label { color: var(--c-on-ink-muted); }
+
+.band__statement { max-width: 30ch; }
+.band__sub { margin-top: var(--sp-5); max-width: 52ch; }
+
+/* Advice areas. Item, rule, item — no cards, no numbers. */
+.advice { margin-top: var(--sp-9); }
+.advice__item {
+  padding-block: var(--sp-6);
+  border-top: 1px solid var(--c-on-ink-hairline);
+  display: grid;
+  gap: var(--sp-3);
+}
+.advice__item:last-child { border-bottom: 1px solid var(--c-on-ink-hairline); }
+@media (min-width: 56rem) {
+  .advice__item {
+    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+    gap: var(--sp-7);
+    align-items: baseline;
+  }
+}
+.advice__item p { font-size: var(--fs-small); max-width: 58ch; }
+.advice__more { margin-top: var(--sp-7); }
+
+/* ---------------------------------------------------------------- lede -- */
+
+.lede { display: grid; gap: var(--sp-5); }
+@media (min-width: 54rem) {
+  .lede { grid-template-columns: 1fr 1.35fr; gap: var(--sp-9); align-items: start; }
+}
+.stack > p + p { margin-top: var(--sp-4); }
+.mt-6 { margin-top: var(--sp-6); }
+
+/* ---------------------------------------------------------------- rows -- */
+/* "How we work" — three ruled rows stacked in the right-hand column, under
+   the heading they explain. Deliberately NOT a three-across grid, and
+   deliberately not numbered: there is no real order to these. */
+
+.rows > * { padding-block: var(--sp-5); border-top: 1px solid var(--c-hairline); }
+.rows > *:last-child { border-bottom: 1px solid var(--c-hairline); }
+.rows h3 { font-size: var(--fs-h4); }
+.rows p { margin-top: var(--sp-3); font-size: 1rem; color: var(--c-muted); }
+
+/* One wide photograph. The only one on the homepage. */
+.shot { margin: var(--sp-8) 0 0; }
+.shot img {
+  width: 100%;
+  height: clamp(13rem, 27vw, 24rem);
+  object-fit: cover;
+  object-position: 50% 48%;
+  border-radius: var(--r);
+}
+
+/* --------------------------------------------------------------- areas -- */
+
+.areas {
+  margin-top: var(--sp-7);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--c-hairline);
+  font-size: var(--fs-small);
+  color: var(--c-muted);
+}
+.areas strong { color: var(--c-ink); font-weight: 600; }
+
+/* ----------------------------------------------------------------- faq -- */
+
+.faq > details { border-top: 1px solid var(--c-hairline); }
+.faq > details:last-of-type { border-bottom: 1px solid var(--c-hairline); }
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-5);
+  padding-block: var(--sp-5);
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--ff-display);
+  font-weight: 500;
+  font-size: var(--fs-h4);
+  color: var(--c-ink);
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: '';
+  flex: none;
+  width: 0.66rem;
+  height: 0.66rem;
+  border-right: 1.5px solid var(--c-accent-ink);
+  border-bottom: 1.5px solid var(--c-accent-ink);
+  transform: rotate(45deg) translate(-0.14rem, -0.14rem);
+  transition: transform var(--dur) var(--ease);
+}
+.faq details[open] summary::after { transform: rotate(-135deg) translate(-0.2rem, -0.2rem); }
+.faq summary:hover { color: var(--c-accent-ink); }
+.faq details > p {
+  padding-bottom: var(--sp-6);
+  max-width: 64ch;
+  color: var(--c-muted);
+  font-size: var(--fs-small);
+}
+
+/* ------------------------------------------- testimonial placeholder -- */
+/* Deliberately empty and visibly labelled. In this niche invented client
+   quotes are not only dishonest, they breach financial-promotion rules. */
+
+.reviews-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-3) var(--sp-5);
+  max-width: none;
+  margin-bottom: var(--sp-8);
+  padding-block: var(--sp-5);
+  border-top: 1px solid var(--c-hairline);
+  border-bottom: 1px solid var(--c-hairline);
+  font-size: var(--fs-small);
+  color: var(--c-muted);
+}
+.reviews-strip__tag {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--c-accent-ink);
+}
+.reviews-strip__tag::before {
+  content: '';
+  width: 0.36rem;
+  height: 0.36rem;
+  background: var(--c-accent-ink);
+}
+.reviews-strip > span:last-child { max-width: 64ch; }
+
+/* ------------------------------------------------------------ cta card -- */
+
+.cta-card {
+  background: var(--c-ink);
+  color: var(--c-on-ink-muted);
+  display: grid;
+  gap: var(--sp-6);
+  padding: clamp(1.25rem, 2.4vw, 1.75rem);
+  border-radius: var(--r);
+}
+@media (min-width: 56rem) {
+  .cta-card {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    align-items: center;
+    gap: var(--sp-8);
+  }
+}
+.cta-card h2 { color: var(--c-on-ink); }
+.cta-card__media { margin: 0; }
+.cta-card__media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--r);
+}
+.cta-card__body { padding: var(--sp-4) 0 var(--sp-4) var(--sp-4); }
+.cta-card p { margin-top: var(--sp-4); max-width: 46ch; }
+
+.contact-list { margin-top: var(--sp-6); display: grid; gap: var(--sp-3); }
+.contact-list a, .contact-list span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+  color: var(--c-accent);
+  font-size: var(--fs-h4);
+  font-family: var(--ff-display);
+  font-weight: 500;
+  width: fit-content;
+}
+.contact-list svg { flex: none; opacity: 0.85; }
+
+/* --------------------------------------------------------------- forms -- */
+
+.field { display: grid; gap: var(--sp-2); }
+.field label { font-size: var(--fs-label); color: var(--c-muted); }
+.field input, .field textarea {
+  padding: 0.85em 1em;
+  border-radius: var(--r);
+  background: transparent;
+  border: 1px solid var(--c-hairline);
+  color: var(--c-ink);
+  font-family: inherit;
+  font-size: var(--fs-small);
+  transition: border-color var(--dur) var(--ease);
+}
+.field textarea { resize: vertical; min-height: 8rem; }
+.field input:hover, .field textarea:hover { border-color: color-mix(in srgb, var(--c-ink) 32%, transparent); }
+/* Never `outline: none` on focus — the shared token layer supplies the ring. */
+.field input:focus, .field textarea:focus { border-color: var(--c-accent-ink); }
+.form-grid { display: grid; gap: var(--sp-4); }
+@media (min-width: 44rem) { .form-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ------------------------------------------------------------- contact -- */
+
+.contact-grid { display: grid; gap: var(--sp-8); }
+@media (min-width: 56rem) { .contact-grid { grid-template-columns: 1fr 1.15fr; gap: var(--sp-9); } }
+.detail-list { display: grid; gap: var(--sp-6); }
+.detail-list dt {
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+  margin-bottom: 0.5em;
+}
+.detail-list dd { color: var(--c-ink); font-size: var(--fs-small); }
+.detail-list address { font-style: normal; }
+
+/* Opening hours. This is the one niche in the family that renders them: an
+   appointment-based practice, where they are genuinely useful. They are an
+   operational placeholder, so the footer disclosure widens whenever they
+   render — see _footer.html. */
+.hours { display: grid; gap: var(--sp-2); }
+.hours > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-5);
+  font-size: var(--fs-small);
+}
+.hours dt { color: var(--c-muted); }
+.hours dd { color: var(--c-ink); }
+/* Ink-coloured text is invisible once the list moves onto the dark footer, so
+   both halves are recoloured there rather than just the value. */
+.footer .hours dt { color: var(--c-on-ink-muted); }
+.footer .hours dd { color: var(--c-on-ink); }
+
+/* ---------------------------------------------------------- rule columns -- */
+
+.rule-cols { display: grid; gap: var(--sp-6); }
+@media (min-width: 48rem) { .rule-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 68rem) { .rule-cols--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.rule-cols > * { padding-top: var(--sp-5); border-top: 1px solid var(--c-hairline); }
+.rule-cols h4 { margin-bottom: var(--sp-3); }
+.rule-cols p { font-size: var(--fs-small); color: var(--c-muted); }
+
+/* -------------------------------------------------------------- footer -- */
+
+.footer { background: var(--c-ink); color: var(--c-on-ink-muted); padding-block: var(--sp-8) var(--sp-6); }
+.footer h4 { color: var(--c-on-ink); margin-bottom: var(--sp-4); font-size: var(--fs-small); }
+.footer .wordmark__name { color: var(--c-on-ink); }
+.footer .wordmark__mark { background: var(--c-paper); color: var(--c-ink); }
+.footer__cols { display: grid; gap: var(--sp-7); margin-top: var(--sp-8); }
+@media (min-width: 48rem) { .footer__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 64rem) { .footer__cols { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.footer__cols li + li { margin-top: var(--sp-3); }
+.footer__cols a, .footer__cols address { font-size: var(--fs-small); font-style: normal; }
+.footer__cols a:hover { color: var(--c-on-ink); }
+.footer__base {
+  margin-top: var(--sp-8);
+  padding-top: var(--sp-5);
+  border-top: 1px solid var(--c-on-ink-hairline);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+  justify-content: space-between;
+  font-size: var(--fs-label);
+}
+
+/* -------------------------------------------------------------- mobile -- */
+
+@media (max-width: 64rem) {
+  /* backdrop-filter would make .nav the containing block for the fixed
+     mobile menu, anchoring it to the nav bar instead of the viewport. */
+  .nav { backdrop-filter: none; background: var(--c-paper); }
+
+  .nav__toggle, .nav__close {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .nav__toggle { margin-right: -0.75rem; }
+  .nav__links {
+    position: fixed;
+    inset: 0;
+    background: var(--c-paper);
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--sp-6);
+    transform: translateY(-100%);
+    transition: transform var(--dur-slow) var(--ease);
+  }
+  .nav__links[data-open='true'] { transform: none; }
+  .nav__links a { font-size: var(--fs-h4); }
+  .nav__close { position: absolute; top: var(--sp-4); right: var(--gutter); }
+}
+
+@media (max-width: 56rem) {
+  .cta-card__body { padding: 0 0 var(--sp-4); }
+}

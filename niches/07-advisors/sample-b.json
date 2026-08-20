@@ -1,0 +1,28 @@
+{
+  "_comment": "Deliberately awkward second fill. 54-character name, 7 services including two with no blurb mapping, no tagline, no logo, no address, no email, no service area, hours explicitly suppressed with [] so the footer disclosure narrows back. Rotation pinned to 1 so the second image set gets exercised.",
+  "business": {
+    "name": "Kavanagh Wren Independent Wealth Advisory Partners",
+    "tagline": null,
+    "city": "Galway",
+    "region": null,
+    "country": "Ireland",
+    "address_line": null,
+    "phone": "+353 91 447 260",
+    "email": null,
+    "website": null,
+    "logo": null,
+    "services": [
+      { "name": "Retirement planning", "blurb": null },
+      { "name": "Pension consolidation", "blurb": null },
+      { "name": "Business owners", "blurb": null },
+      { "name": "Divorce and separation", "blurb": null },
+      { "name": "Cross-border pension transfers", "blurb": null },
+      { "name": "Approved retirement funds", "blurb": null },
+      { "name": "Financial reviews", "blurb": null }
+    ],
+    "service_area": null,
+    "hours": []
+  },
+  "theme": { "accent": null, "rotation": 1 },
+  "meta": { "lang": "en", "slug": null }
+}
